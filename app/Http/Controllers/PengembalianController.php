@@ -28,7 +28,7 @@ class PengembalianController extends Controller
     /** F-KMB-02/03/04: cari peminjaman aktif dari kode aset hasil scan */
     public function cari(string $kode)
     {
-        $kode = strtoupper(trim($kode));
+        $kode = \App\Models\Aset::kodeDariScan($kode);
         $p = Peminjaman::with('aset', 'peminjam')->aktif()
             ->whereHas('aset', fn ($q) => $q->where('kode_aset', $kode))
             ->first();
@@ -67,7 +67,7 @@ class PengembalianController extends Controller
                 if ($p->status !== 'dipinjam') {
                     throw new \RuntimeException("Peminjaman {$p->kode_pinjam} sudah dikembalikan.");
                 }
-                if (strtoupper(trim($data['kode_scan'])) !== $p->aset->kode_aset) {
+                if (\App\Models\Aset::kodeDariScan($data['kode_scan']) !== $p->aset->kode_aset) {
                     throw new \RuntimeException('Barcode tidak cocok dengan aset pada peminjaman ini.');
                 }
 

@@ -94,6 +94,7 @@ class AsetController extends Controller
             'kondisi_label' => $aset->kondisi_label,
             'tanggal_input' => tanggalIndo($aset->created_at, true),
             'dicek_pada' => tanggalIndo($aset->dicek_pada, true),
+            'ean8' => $aset->ean8,
             'barcode_svg' => $this->barcode->svg($aset->kode_aset),
             'url_update' => route('aset.update', $aset),
             'url_cetak' => route('aset.barcode.cetak', $aset),

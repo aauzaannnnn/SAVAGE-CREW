@@ -38,7 +38,7 @@ class DisposalController extends Controller
     /** F-DSP-03: tombol Cek */
     public function cek(string $kode)
     {
-        $aset = Aset::with('kategori', 'lokasi')->where('kode_aset', strtoupper(trim($kode)))->first();
+        $aset = Aset::with('kategori', 'lokasi')->where('kode_aset', Aset::kodeDariScan($kode))->first();
         if (! $aset) {
             return response()->json(['pesan' => "Aset {$kode} tidak ditemukan."], 404);
         }

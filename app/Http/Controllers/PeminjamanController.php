@@ -33,7 +33,7 @@ class PeminjamanController extends Controller
     /** F-PJM-03/04/07: cari aset hasil scan */
     public function cariAset(string $kode)
     {
-        $aset = Aset::with('kategori', 'lokasi')->where('kode_aset', strtoupper(trim($kode)))->first();
+        $aset = Aset::with('kategori', 'lokasi')->where('kode_aset', Aset::kodeDariScan($kode))->first();
 
         if (! $aset) {
             return response()->json(['pesan' => "Kode {$kode} tidak terdaftar sebagai aset."], 404);
@@ -91,7 +91,7 @@ class PeminjamanController extends Controller
             $p = DB::transaction(function () use ($data, $reminder) {
                 $aset = Aset::lockForUpdate()->findOrFail($data['aset_id']);
 
-                if (strtoupper(trim($data['kode_scan'])) !== $aset->kode_aset) {
+                if (Aset::kodeDariScan($data['kode_scan']) !== $aset->kode_aset) {
                     throw new \RuntimeException('Barcode tidak cocok dengan aset yang dipilih.');
                 }
                 if ($aset->status !== 'tersedia') {

@@ -1,4 +1,4 @@
-/* PAIS — skrip umum: dialog, toast, fetch JSON, scanner barcode */
+/* PAIS — skrip umum: dialog, toast, fetch JSON, scanner barcode USB */
 (function () {
   'use strict';
 
@@ -83,14 +83,14 @@
     return t.toISOString().substring(0, 10);
   };
 
-  // ---------- Scanner ----------
+  // ---------- Scanner (khusus scanner USB / barcode gun) ----------
+  // Scanner USB bekerja seperti keyboard: mengetik angka barcode lalu menekan Enter.
   // PAIS.scanner({ kotak, input, tombol, onKode })
   PAIS.scanner = function (opsi) {
     const kotak = document.querySelector(opsi.kotak);
     const input = document.querySelector(opsi.input);
     const tombolCari = document.querySelector(opsi.tombol);
-    const tombolKamera = kotak && kotak.querySelector('.tombol-kamera');
-    let kamera = null;
+    const teks = kotak && kotak.querySelector('.teks-scan');
 
     function kirim(kode) {
       kode = (kode || '').trim().toUpperCase();
@@ -99,48 +99,23 @@
       opsi.onKode(kode);
     }
 
+    function tandai() {
+      if (!kotak) return;
+      const siap = document.activeElement === input;
+      kotak.classList.toggle('siap', siap);
+      if (teks) teks.textContent = siap ? 'Siap scan, tembak barcode pakai scanner' : 'Klik di sini dulu, lalu scan barcode';
+    }
+
     tombolCari && tombolCari.addEventListener('click', function () { kirim(input.value); });
-    // Scanner USB mengetik lalu menekan Enter
     input.addEventListener('keydown', function (e) {
       if (e.key === 'Enter') { e.preventDefault(); kirim(input.value); }
     });
+    input.addEventListener('focus', tandai);
+    input.addEventListener('blur', tandai);
+    kotak && kotak.addEventListener('click', function () { input.focus(); input.select(); });
 
-    async function mulai() {
-      if (typeof Html5Qrcode === 'undefined') {
-        alert('Pustaka kamera belum dimuat. Gunakan input manual atau scanner USB.');
-        return;
-      }
-      kotak.classList.add('aktif');
-      tombolKamera.textContent = 'Matikan kamera';
-      kamera = new Html5Qrcode('pembaca', {
-        formatsToSupport: [Html5QrcodeSupportedFormats.CODE_128, Html5QrcodeSupportedFormats.QR_CODE],
-        verbose: false,
-      });
-      try {
-        await kamera.start({ facingMode: 'environment' }, { fps: 10, qrbox: { width: 260, height: 110 } }, function (teks) {
-          kirim(teks);
-          berhenti();
-        });
-      } catch (err) {
-        alert('Kamera tidak dapat dibuka: ' + err + '\nGunakan input manual atau scanner USB.');
-        berhenti();
-      }
-    }
-
-    async function berhenti() {
-      if (kamera) {
-        try { await kamera.stop(); kamera.clear(); } catch (_) { /* abaikan */ }
-        kamera = null;
-      }
-      kotak.classList.remove('aktif');
-      tombolKamera.textContent = 'Nyalakan kamera';
-    }
-
-    tombolKamera && tombolKamera.addEventListener('click', function () {
-      kamera ? berhenti() : mulai();
-    });
-
-    return { kirim: kirim, berhenti: berhenti };
+    tandai();
+    return { kirim: kirim, berhenti: function () {} };
   };
 })();
 

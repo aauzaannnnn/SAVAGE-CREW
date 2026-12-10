@@ -19,16 +19,14 @@
         <div class="kartu-kepala">
             <div class="kartu-judul"><x-icon name="scan" /><div><h2>Scan Barcode Aset</h2><p>Scan aset yang dikembalikan peminjam.</p></div></div>
         </div>
-        <div class="kotak-scan" id="kotak-scan">
-            <div id="pembaca"></div>
-            <div class="placeholder bingkai"><span class="garis-barcode"></span></div>
-            <span class="placeholder">Arahkan barcode aset ke kamera</span>
-            <button type="button" class="tombol tombol-sekunder tombol-kamera">Nyalakan kamera</button>
+        <div class="kotak-scan" id="kotak-scan" title="Klik untuk siap scan">
+            <div class="bingkai"><span class="garis-barcode"></span></div>
+            <span class="status-scan"><span class="lampu"></span><span class="teks-scan">Siap scan, tembak barcode pakai scanner</span></span>
         </div>
         <div class="field mt-16">
-            <label for="input-kode">Atau ketik kode barcode</label>
+            <label for="input-kode">Kode barcode <span class="redup">(terisi otomatis oleh scanner, atau ketik manual)</span></label>
             <div class="input-tombol">
-                <input id="input-kode" class="input" placeholder="AST-0000" value="{{ old('kode_scan') }}" autofocus>
+                <input id="input-kode" class="input" placeholder="00000017 atau AST-0001" autocomplete="off" value="{{ old('kode_scan') }}" autofocus>
                 <button type="button" class="tombol tombol-sekunder" id="tombol-cari"><x-icon name="search" /> Cari</button>
             </div>
         </div>
@@ -131,7 +129,6 @@
 @endpush
 
 @push('script')
-<script src="{{ asset('js/vendor/html5-qrcode.min.js') }}"></script>
 <script>
 (function () {
   const url = @json(url('/scan/pengembalian')) + '/';

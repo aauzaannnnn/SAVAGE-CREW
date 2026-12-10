@@ -162,7 +162,7 @@
 <x-dialog id="dlg-barcode" judul="Aset berhasil ditambahkan" sub="Barcode dibuat otomatis dari ID aset. Cetak, unduh, atau simpan untuk ditempel pada aset." :buka="true">
     <div class="kotak-barcode">
         {!! app(\App\Services\BarcodeService::class)->svg($asetBaru->kode_aset) !!}
-        <div class="kode">{{ $asetBaru->kode_aset }}</div>
+        <div class="kode">{{ $asetBaru->ean8 }} · {{ $asetBaru->kode_aset }}</div>
         <div class="info">{{ $asetBaru->nama }} · {{ $asetBaru->kategori->nama }} · {{ $asetBaru->lokasi->nama }}</div>
         <div class="status">Status: {{ $asetBaru->status_label }} · Kondisi: {{ $asetBaru->kondisi_label }}</div>
     </div>
@@ -243,7 +243,7 @@
     if (!r.ok) return alert('Data aset tidak ditemukan.');
     const a = r.data;
     if (det) {
-      document.getElementById('detail-barcode').innerHTML = a.barcode_svg + '<div class="kode">' + a.kode_aset + '</div>';
+      document.getElementById('detail-barcode').innerHTML = a.barcode_svg + '<div class="kode">' + a.ean8 + ' · ' + a.kode_aset + '</div>';
       const isi = [['ID aset', a.kode_aset], ['Nama', a.nama], ['Kategori', a.kategori], ['Lokasi', a.lokasi],
         ['Status', a.status_label], ['Kondisi', a.kondisi_label], ['Tanggal input', a.tanggal_input], ['Terakhir dicek', a.dicek_pada]];
       document.getElementById('detail-isi').innerHTML = isi.map(function (x) {

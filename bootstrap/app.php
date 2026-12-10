@@ -12,6 +12,9 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias(['admin' => \App\Http\Middleware\AdminOnly::class]);
+        // Lewat ngrok / hosting di belakang proxy: ikuti https dari header X-Forwarded-*,
+        // supaya link CSS/JS/form tidak jadi http (diblokir browser sebagai mixed content).
+        $middleware->trustProxies(at: '*');
         $middleware->redirectGuestsTo(fn () => route('masuk'));
         $middleware->redirectUsersTo(fn () => route('dashboard'));
         // Telegram memanggil webhook tanpa token form; keamanannya lewat header rahasia.

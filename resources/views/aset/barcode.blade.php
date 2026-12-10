@@ -19,7 +19,7 @@
     <div id="label-wadah">
         <div class="label-barcode">
             {!! $svg !!}
-            <b>{{ $aset->kode_aset }}</b>
+            <b>{{ $aset->ean8 }} · {{ $aset->kode_aset }}</b>
             <small>{{ \Illuminate\Support\Str::limit($aset->nama, 28) }} · Prodi D3 SIA</small>
         </div>
     </div>
