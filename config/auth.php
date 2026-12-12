@@ -114,4 +114,7 @@ return [
 
     'password_timeout' => env('AUTH_PASSWORD_TIMEOUT', 10800),
 
+    // Password akun admin pertama, dipakai UserSeeder saja.
+    'admin_password' => env('ADMIN_PASSWORD'),
+
 ];
