@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('judul', 'Dashboard') — PAIS</title>
-    <link rel="icon" href="{{ asset('img/logo-pais.svg') }}">
+    <link rel="icon" type="image/png" href="{{ asset('img/favicon-pais.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700;900&display=swap">
     <link rel="stylesheet" href="{{ asset('css/pais.css') }}?v={{ filemtime(public_path('css/pais.css')) }}">
@@ -24,7 +24,7 @@ $menu = [
 @endphp
 <aside class="sidebar">
     <div class="brand">
-        <img src="{{ asset('img/logo-pais.svg') }}" alt="Logo PAIS">
+        <img src="{{ asset('img/logo-pais.png') }}" alt="Logo PAIS">
         <div class="brand-teks"><b>PAIS</b><span>Pengelolaan Aset Informasi Sistem</span></div>
     </div>
     <div class="menu-grup">Menu</div>
